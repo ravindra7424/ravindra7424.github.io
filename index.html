@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ravindra Reddy Papasani | Flutter Developer</title>
+<meta name="description" content="Flutter developer in Bengaluru building production apps for Android and iOS.">
+<style>
+:root {
+  --bg: #070b18; --ink: #eef2ff; --muted: #a3adc9; --card: rgba(17, 24, 48, .72);
+  --line: rgba(160, 178, 255, .16); --accent: #5ee2ff; --accent2: #a78bfa;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: radial-gradient(1200px 800px at 75% 20%, #17214a 0%, var(--bg) 60%) fixed, var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: hidden; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px clamp(16px, 5vw, 64px); background: linear-gradient(var(--bg), transparent); }
+nav b { letter-spacing: .08em; }
+nav div { display: flex; gap: clamp(10px, 2.5vw, 28px); font-size: 14px; }
+a { color: inherit; }
+nav a { text-decoration: none; color: var(--muted); }
+nav a:hover { color: var(--accent); }
+main { position: relative; z-index: 1; }
+section { min-height: 100vh; display: flex; align-items: center; padding: 90px clamp(16px, 5vw, 64px) 40px; }
+.col { width: min(560px, 100%); }
+.eyebrow { margin: 0; color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+h1 { margin: 10px 0 0; font-size: clamp(40px, 7vw, 76px); line-height: 1.04; letter-spacing: -.02em; }
+h1 span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h2 { margin: 6px 0 14px; font-size: clamp(30px, 4.5vw, 46px); line-height: 1.12; }
+.lead { color: var(--muted); font-size: 19px; max-width: 50ch; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px clamp(18px, 3vw, 32px); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.card ul { margin: 0; padding-left: 18px; color: var(--muted); }
+.card li { margin: 8px 0; }
+.card li::marker { color: var(--accent); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.tags span { border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; font-size: 13px; color: var(--accent); }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.btn { display: inline-block; text-decoration: none; border-radius: 99px; padding: 11px 24px; font-weight: 600; font-size: 15px; border: 1px solid var(--line); background: var(--card); }
+.btn.primary { border: 0; color: #06101f; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+.btn:hover { transform: translateY(-2px); }
+.store { display: inline-block; margin-top: 16px; color: var(--accent); font-weight: 600; font-size: 15px; }
+dl { margin: 0; }
+dt { font-weight: 700; margin-top: 14px; }
+dt:first-child { margin-top: 0; }
+dd { margin: 2px 0 0; color: var(--muted); }
+footer { position: relative; z-index: 1; padding: 24px; text-align: center; color: var(--muted); font-size: 13px; }
+@media (max-width: 860px) {
+  section { align-items: flex-end; min-height: 100svh; }
+  #about, #experience { align-items: center; }
+  nav .opt { display: none; }
+}
+.headline { font-size: clamp(38px, 5.6vw, 68px); }
+.rotator { margin: 16px 0 0; font-size: clamp(19px, 2.2vw, 25px); font-weight: 600; }
+.rotator b { color: var(--accent); transition: opacity .25s, transform .25s; display: inline-block; }
+.rotator b.out { opacity: 0; transform: translateY(8px); }
+.terminal { margin: 20px 0 0; padding: 12px 16px; min-height: 108px; border: 1px solid var(--line); border-radius: 12px; background: #04070fd9; font: 13px/1.7 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--muted); white-space: pre-wrap; }
+.terminal::before { content: "● ● ●"; display: block; color: #4b5678; font-size: 10px; letter-spacing: .2em; }
+.tagline { margin: -6px 0 16px; font-size: 21px; font-weight: 700; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 4px 0 18px; }
+.stats div { border: 1px solid var(--line); border-radius: 14px; padding: 10px 6px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.3; }
+.stats b { display: block; font-size: 26px; color: var(--ink); }
+.marquee { position: relative; z-index: 2; overflow: hidden; padding: 14px 0; border-block: 1px solid var(--line); background: #0b1022cc; white-space: nowrap; }
+.marquee div { display: inline-block; animation: slide 28s linear infinite; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.marquee span { padding: 0 18px; }
+.marquee i { color: var(--accent); font-style: normal; }
+@keyframes slide { to { transform: translateX(-50%); } }
+.toast { position: fixed; z-index: 6; top: 62px; right: clamp(12px, 4vw, 56px); width: min(330px, calc(100% - 24px)); display: flex; gap: 12px; align-items: center; padding: 11px 14px; border-radius: 18px; background: #eef2fff2; color: #10162e; box-shadow: 0 16px 40px #0008; transform: translateY(-160%); opacity: 0; transition: transform .45s cubic-bezier(.2,.9,.3,1.2), opacity .3s; pointer-events: none; }
+.toast.show { transform: none; opacity: 1; }
+.toast .ico { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 20px; background: #dbe3ff; }
+.toast b { display: block; font-size: 14px; line-height: 1.3; }
+.toast small { display: block; font-size: 13px; line-height: 1.35; color: #47507a; }
+.tabbar { display: none; }
+@media (max-width: 860px) {
+  nav div { display: none; }
+  .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; z-index: 6; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); padding: 6px; border-radius: 22px; background: #111830f2; border: 1px solid var(--line); }
+  .tabbar a { text-decoration: none; text-align: center; font-size: 11px; color: var(--muted); border-radius: 16px; padding: 4px 0; line-height: 1.5; }
+  .tabbar a span { display: block; font-size: 18px; }
+  .tabbar a.on { background: #5ee2ff22; color: var(--accent); }
+  .terminal { display: none; }
+  #arise, #astarrot, #survey, #majik, #citybot, #divatt, #contact { padding-top: 50svh; }
+  section { padding-bottom: 100px; }
+  footer { padding-bottom: 100px; }
+}
+@media (prefers-reduced-motion: reduce) { .marquee div { animation: none; } .toast, .rotator b { transition: none; } }
+/* One scroll moves to the next topic */
+html { scroll-snap-type: y mandatory; }
+section { scroll-snap-align: start; scroll-snap-stop: always; }
+footer { scroll-snap-align: end; }
+/* The skills strip shares the first screen, so it is not skipped */
+.marquee { height: 56px; }
+#home { min-height: calc(100svh - 56px); }
+@media (min-width: 861px) { #about { padding-top: 64px; padding-bottom: 16px; } }
+@media (max-width: 860px) {
+  #home { min-height: calc(100svh - 130px); padding-bottom: 16px; }
+  .marquee { margin-bottom: 74px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<div class="toast" id="toast" aria-hidden="true"><div class="ico"></div><div><b></b><small></small></div></div>
+<div class="tabbar">
+  <a href="#home" data-tab="home"><span>🏠</span>Home</a>
+  <a href="#about" data-tab="about"><span>🧩</span>About</a>
+  <a href="#arise" data-tab="work"><span>📱</span>Work</a>
+  <a href="#contact" data-tab="contact"><span>✉️</span>Contact</a>
+</div>
+
+<nav>
+  <b>RAVINDRA</b>
+  <div>
+    <a href="#about">About</a>
+    <a href="#arise">Work</a>
+    <a href="#experience" class="opt">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+  <section id="home" data-screen="0">
+    <div class="col">
+      <p class="eyebrow">👋 Ravindra Reddy Papasani · Flutter Developer</p>
+      <h1 class="headline">I ship apps that live in <span>your pocket.</span></h1>
+      <p class="rotator">Apps that <b id="word">work without internet.</b></p>
+      <pre class="terminal" id="terminal">$ flutter run --release
+✓ Android build ready
+✓ iOS build ready
+⚡ One codebase, two platforms.</pre>
+      <div class="buttons">
+        <a class="btn primary" href="#arise">▶ Run my projects</a>
+        <a class="btn" href="resume.pdf" download="Ravindra_Reddy_Flutter_Developer.pdf">⬇ Get my resume</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div><span>Flutter</span><span><i>✦</i></span><span>Dart</span><span><i>✦</i></span><span>Riverpod</span><span><i>✦</i></span><span>Offline-first</span><span><i>✦</i></span><span>In-app purchases</span><span><i>✦</i></span><span>Deep links</span><span><i>✦</i></span><span>Push notifications</span><span><i>✦</i></span><span>Biometrics</span><span><i>✦</i></span><span>Flutter</span><span><i>✦</i></span><span>Dart</span><span><i>✦</i></span><span>Riverpod</span><span><i>✦</i></span><span>Offline-first</span><span><i>✦</i></span><span>In-app purchases</span><span><i>✦</i></span><span>Deep links</span><span><i>✦</i></span><span>Push notifications</span><span><i>✦</i></span><span>Biometrics</span><span><i>✦</i></span></div></div>
+
+  <section id="about" data-screen="0">
+    <div class="col card">
+      <p class="eyebrow">About</p>
+      <h2>Widgets by day. Edge cases always.</h2>
+      <div class="stats">
+        <div><b>2+</b>years building</div>
+        <div><b>6</b>apps worked on</div>
+        <div><b>2</b>platforms</div>
+        <div><b>3</b>App Store links</div>
+      </div>
+      <p class="lead">I care about the parts users feel: the tap, the loading state, the lost signal, the notification that opens the right screen.</p>
+      <p class="lead">🌙 And I personally love working with themes, especially dark ones.</p>
+      <dl>
+        <dt>Core</dt><dd>Flutter, Dart, Riverpod, REST APIs, offline-first architecture, Hive with encryption</dd>
+        <dt>Firebase</dt><dd>Cloud Messaging, Analytics, Crashlytics</dd>
+        <dt>Payments and sign-in</dt><dd>In-App Purchases, Stripe, Google and Apple sign-in, OAuth 2.0, biometrics</dd>
+        <dt>Platform</dt><dd>Android and iOS flavors, deep linking, notifications, localization, theming, Gemini AI</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="arise" data-screen="1">
+    <div class="col card">
+      <p class="eyebrow">Work 01 · Scheduling</p>
+      <h2>Arise</h2>
+      <p class="tagline">Onboarding without the maze.</p>
+      <ul>
+        <li>A central step handler that routes each user to the right onboarding screen.</li>
+        <li>Config-driven, localized registration: new countries need no code changes.</li>
+        <li>Push notification routing, referral deep links and biometric login.</li>
+        <li>Encrypted Hive caching, Crashlytics and dev, staging and production flavors.</li>
+      </ul>
+      <div class="tags"><span>Flutter</span><span>Riverpod</span><span>FCM</span><span>Hive</span></div>
+      <a class="store" href="https://apps.apple.com/us/app/arise-on-the-go/id1473966570" target="_blank" rel="noopener">View on the App Store →</a>
+    </div>
+  </section>
+
+  <section id="astarrot" data-screen="2">
+    <div class="col card">
+      <p class="eyebrow">Work 02 · Guidance</p>
+      <h2>Astarrot</h2>
+      <p class="tagline">From tap to paid, securely.</p>
+      <ul>
+        <li>Consumable in-app purchases on both stores, with server-side verification.</li>
+        <li>Stripe checkout for paid one-to-one sessions.</li>
+        <li>Google, Apple and email sign-in with persistent sessions.</li>
+        <li>Push notifications and local session reminders.</li>
+      </ul>
+      <div class="tags"><span>In-App Purchases</span><span>Stripe</span><span>Social sign-in</span></div>
+    </div>
+  </section>
+
+  <section id="survey" data-screen="3">
+    <div class="col card">
+      <p class="eyebrow">Work 03 · Government</p>
+      <h2>SurveyApp</h2>
+      <p class="tagline">No network? No problem.</p>
+      <ul>
+        <li>A complete offline-first workflow for a Karnataka State Government project.</li>
+        <li>Switches to offline mode automatically when connectivity drops.</li>
+        <li>Optimized secure local storage for large-scale field use.</li>
+      </ul>
+      <div class="tags"><span>Offline-first</span><span>Local database</span></div>
+    </div>
+  </section>
+
+  <section id="majik" data-screen="4">
+    <div class="col card">
+      <p class="eyebrow">Work 04 · Kids audio</p>
+      <h2>Majik Kids</h2>
+      <p class="tagline">Smoother bedtime stories.</p>
+      <ul>
+        <li>Moved audio playback to just_audio to improve reliability.</li>
+        <li>Built play, pause, shuffle, next, previous and seek controls.</li>
+      </ul>
+      <div class="tags"><span>just_audio</span><span>Media controls</span></div>
+      <a class="store" href="https://apps.apple.com/us/app/majik-kids/id6450738799" target="_blank" rel="noopener">View on the App Store →</a>
+    </div>
+  </section>
+
+  <section id="citybot" data-screen="5">
+    <div class="col card">
+      <p class="eyebrow">Work 05 · Social and AI</p>
+      <h2>CityBot</h2>
+      <p class="tagline">Snap. Caption. Post.</p>
+      <ul>
+        <li>Twitter OAuth 2.0 login and location-based tweet feeds.</li>
+        <li>Gemini AI image descriptions and captions, posted from the app.</li>
+        <li>App theming, so the look stays consistent and easy to change.</li>
+      </ul>
+      <div class="tags"><span>OAuth 2.0</span><span>Gemini AI</span><span>Theming</span></div>
+      <a class="store" href="https://apps.apple.com/us/app/citybotapp/id6748380559" target="_blank" rel="noopener">View on the App Store →</a>
+    </div>
+  </section>
+
+  <section id="divatt" data-screen="6">
+    <div class="col card">
+      <p class="eyebrow">Work 06 · Commerce</p>
+      <h2>Divatt</h2>
+      <p class="tagline">Tap the heart. Fill the cart.</p>
+      <ul>
+        <li>Wishlist and add-to-cart features.</li>
+        <li>Product details screen with a collapsing SliverAppBar.</li>
+      </ul>
+      <div class="tags"><span>E-commerce</span><span>Slivers</span></div>
+    </div>
+  </section>
+
+  <section id="experience" data-screen="0">
+    <div class="col card">
+      <p class="eyebrow">Experience and education</p>
+      <h2>My commit history so far</h2>
+      <dl>
+        <dt>Flutter Developer, Cumulations Technologies</dt>
+        <dd>September 2024 to present · Bengaluru</dd>
+        <dt>B.Tech, Computer Science and Engineering</dt>
+        <dd>Sagi Rama Krishnam Raju Engineering College, Bhimavaram · 2021 to 2024 · CGPA 8.2</dd>
+        <dt>LeetCode</dt>
+        <dd>Ace 75 Coding Problems</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact" data-screen="7">
+    <div class="col">
+      <p class="eyebrow">Contact</p>
+      <h2>Got an app idea? Let's ship it.</h2>
+      <p class="lead">I'm in Bengaluru and open to talking about Flutter roles and projects. My inbox has notifications on.</p>
+      <div class="buttons">
+        <a class="btn primary" href="mailto:ravindrami4u@gmail.com">ravindrami4u@gmail.com</a>
+        <a class="btn" id="linkedin" target="_blank" rel="noopener" hidden>LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Ravindra Reddy Papasani · Phone screens are illustrations, not app screenshots.</footer>
+
+<script>
+// Paste your LinkedIn profile address between the quotes to show the button.
+const LINKEDIN_URL = "";
+if (LINKEDIN_URL) {
+  const link = document.getElementById("linkedin");
+  link.href = LINKEDIN_URL;
+  link.hidden = false;
+}
+</script>
+
+<script>
+const calmUI = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const NOTES = {
+  home: ["👋", "Hey there!", "Scroll to open my apps."],
+  about: ["🔥", "Hot reload", "Skills loaded."],
+  arise: ["🔗", "Arise", "Referral link opened. Code captured."],
+  astarrot: ["✅", "Astarrot", "Payment confirmed. Session booked."],
+  survey: ["📴", "SurveyApp", "You're offline. Answers saved on device."],
+  majik: ["🎧", "Majik Kids", "Now playing: The Sleepy Moon"],
+  citybot: ["✨", "CityBot", "Caption generated. Ready to post."],
+  divatt: ["❤️", "Divatt", "Added to your wishlist."],
+  experience: ["📦", "Build history", "Shipping since September 2024."],
+  contact: ["💬", "One new opportunity?", "I'm one tap away."]
+};
+const toast = document.getElementById("toast");
+let toastTimer;
+function notify(id) {
+  const [icon, title, body] = NOTES[id];
+  clearTimeout(toastTimer);
+  toast.classList.remove("show");
+  toastTimer = setTimeout(() => {
+    toast.querySelector(".ico").textContent = icon;
+    toast.querySelector("b").textContent = title;
+    toast.querySelector("small").textContent = body;
+    toast.classList.add("show");
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+  }, 350);
+}
+const tabs = [...document.querySelectorAll(".tabbar a")];
+const seen = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  const id = e.target.id;
+  notify(id);
+  const tab = ["home", "about", "contact"].includes(id) ? id : id === "experience" ? "about" : "work";
+  tabs.forEach(a => a.classList.toggle("on", a.dataset.tab === tab));
+}), { rootMargin: "-50% 0px -50% 0px" });
+document.querySelectorAll("section[id]").forEach(x => seen.observe(x));
+
+// Mouse wheel and trackpad: any scroll, however small, goes to the next topic.
+// Touch swipes and the keyboard are handled by the CSS scroll snapping.
+const stops = [...document.querySelectorAll("section, footer")];
+let jumping = false, jumpedAt = 0, lastWheel = 0;
+addEventListener("wheel", e => {
+  if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return; // zoom or sideways
+  // Times come from the events themselves, so a slow frame cannot split one gesture in two.
+  if (jumping && e.timeStamp - lastWheel > 200 && e.timeStamp - jumpedAt > 700) jumping = false;
+  lastWheel = e.timeStamp;
+  const down = e.deltaY > 0;
+  const i = stops.reduce((found, x, n) => x.getBoundingClientRect().top <= innerHeight / 2 ? n : found, 0);
+  const box = stops[i].getBoundingClientRect();
+  // A topic taller than the screen scrolls normally until its end is visible.
+  if (!jumping && box.height > innerHeight + 48 && (down ? box.bottom > innerHeight + 48 : box.top < -48)) return;
+  if (e.cancelable) e.preventDefault();
+  // One gesture moves one topic.
+  if (jumping) return;
+  const next = down ? stops[i + 1] : box.top < -48 ? stops[i] : stops[i - 1];
+  if (!next) return;
+  jumping = true;
+  jumpedAt = e.timeStamp;
+  next.scrollIntoView({ behavior: calmUI ? "auto" : "smooth", block: next.tagName === "FOOTER" ? "end" : "start" });
+}, { passive: false });
+
+if (!calmUI) {
+  const WORDS = ["work without internet.", "take payments safely.", "open from a single link.", "unlock with your face.", "wake up on a notification.", "look sharp in dark mode."];
+  const word = document.getElementById("word");
+  let n = 0;
+  setInterval(() => {
+    word.classList.add("out");
+    setTimeout(() => { word.textContent = WORDS[++n % WORDS.length]; word.classList.remove("out"); }, 260);
+  }, 2600);
+
+  const terminal = document.getElementById("terminal");
+  const full = terminal.textContent;
+  let typed = 0;
+  terminal.textContent = "";
+  const typing = setInterval(() => {
+    terminal.textContent = full.slice(0, ++typed);
+    if (typed >= full.length) clearInterval(typing);
+  }, 28);
+}
+</script>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+
+const canvas = document.getElementById("scene");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, .1, 100);
+camera.position.z = 11;
+
+scene.add(new THREE.HemisphereLight(0xbcd0ff, 0x10122a, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(3, 4, 6);
+scene.add(sun);
+const cyan = new THREE.PointLight(0x5ee2ff, 40); cyan.position.set(-3, 1, 2);
+const violet = new THREE.PointLight(0xa78bfa, 40); violet.position.set(4, -2, 1);
+scene.add(cyan, violet);
+
+/* ---------- screen artwork ---------- */
+const W = 540, H = 1140;
+const art = document.createElement("canvas");
+art.width = W; art.height = H;
+const g = art.getContext("2d");
+
+function box(x, y, w, h, r, fill) {
+  g.fillStyle = fill; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill();
+}
+function text(t, x, y, size, color = "#fff", weight = 600, align = "left") {
+  g.fillStyle = color; g.textAlign = align;
+  g.font = `${weight} ${size}px system-ui, -apple-system, sans-serif`;
+  g.fillText(t, x, y);
+}
+function circle(x, y, r, fill) {
+  g.fillStyle = fill; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+}
+function background(a, b) {
+  const grad = g.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, a); grad.addColorStop(1, b);
+  g.fillStyle = grad; g.fillRect(0, 0, W, H);
+  text("9:41", 40, 52, 26);
+  box(W - 92, 34, 52, 22, 6, "#ffffffcc");
+}
+function title(t, sub) {
+  text(t, 40, 170, 52, "#fff", 800);
+  text(sub, 40, 214, 26, "#ffffffaa", 500);
+}
+
+let language = 0;
+const LANGUAGES = [
+  { name: "English", title: "Register", fields: ["Full name", "Email", "Phone number", "Country"], country: "India", error: "Enter a valid phone number", button: "Continue" },
+  { name: "Español", title: "Registro", fields: ["Nombre completo", "Correo electrónico", "Teléfono", "País"], country: "India", error: "Introduce un teléfono válido", button: "Continuar" },
+  { name: "Français", title: "Inscription", fields: ["Nom complet", "Adresse e-mail", "Téléphone", "Pays"], country: "Inde", error: "Saisissez un numéro valide", button: "Continuer" }
+];
+
+const screens = [
+  () => {
+    background("#1b2a6b", "#0a0f26");
+    circle(W / 2, 430, 150, "#5ee2ff22"); circle(W / 2, 430, 108, "#5ee2ff");
+    text("RR", W / 2, 460, 86, "#07102a", 800, "center");
+    text("Flutter Developer", W / 2, 670, 44, "#fff", 800, "center");
+    text("Android  ·  iOS", W / 2, 724, 28, "#a3adc9", 500, "center");
+    ["Dart", "Riverpod", "Firebase"].forEach((s, i) => {
+      box(90, 800 + i * 90, 360, 66, 33, "#ffffff14");
+      text(s, W / 2, 843 + i * 90, 28, "#5ee2ff", 700, "center");
+    });
+  },
+  () => {
+    // Arise: a registration form built from config, shown in three languages
+    const t = LANGUAGES[language];
+    background("#0f4c75", "#081826");
+    title(t.title, "Built from config");
+    LANGUAGES.forEach((l, i) => {
+      const x = 40 + i * 156, on = i === language;
+      box(x, 244, 144, 56, 28, on ? "#5ee2ff" : "#ffffff1c");
+      text(l.name, x + 72, 281, 25, on ? "#06121f" : "#fff", 700, "center");
+    });
+    t.fields.forEach((label, i) => {
+      const y = 336 + i * 128 + (i === 3 ? 34 : 0), wrong = i === 2;
+      text(label, 46, y + 24, 25, "#ffffffcc", 600);
+      box(40, y + 40, 460, 68, 18, wrong ? "#f87171" : "#ffffff2b");
+      box(43, y + 43, 454, 62, 15, "#0b2942");
+      if (i === 3) { text(t.country, 68, y + 84, 28); text("▾", 466, y + 84, 28, "#5ee2ff", 700, "center"); }
+      else box(68, y + 66, [210, 280, 150][i], 16, 8, "#ffffff66");
+    });
+    text(t.error, 46, 728, 23, "#fca5a5", 600);
+    box(40, 920, 460, 88, 44, "#5ee2ff"); text(t.button, 270, 976, 32, "#06121f", 800, "center");
+    text("{ }  New country? Just add config.", 270, 1070, 25, "#ffffff99", 600, "center");
+  },
+  () => {
+    background("#4c1d95", "#14072e");
+    title("Guidance", "Ask your question");
+    for (let i = 0; i < 40; i++) circle((i * 137) % W, 240 + (i * 89) % 300, 2 + i % 3, "#ffffff55");
+    circle(W / 2, 400, 110, "#fbbf2433"); text("✦", W / 2, 440, 120, "#fbbf24", 400, "center");
+    ["1 question", "5 question pack", "Book a 1:1 session"].forEach((s, i) => {
+      const y = 580 + i * 140;
+      box(40, y, 460, 112, 24, "#ffffff18");
+      text(s, 70, y + 68, 30);
+      box(372, y + 30, 100, 52, 26, "#fbbf24");
+      text(i < 2 ? "Buy" : "Pay", 422, y + 65, 25, "#1f1300", 800, "center");
+    });
+  },
+  () => {
+    background("#14532d", "#06170d");
+    title("Surveys", "Field collection");
+    box(40, 246, 460, 66, 18, "#f59e0b"); text("Offline · saved on device", 270, 289, 27, "#231500", 800, "center");
+    ["Household details", "Water supply", "Road access", "Health services"].forEach((s, i) => {
+      const y = 352 + i * 138;
+      box(40, y, 460, 116, 22, "#ffffff16");
+      text(s, 70, y + 50, 30);
+      box(70, y + 72, 390, 14, 7, "#ffffff22");
+      box(70, y + 72, 390 - i * 90, 14, 7, "#4ade80");
+    });
+    box(40, 940, 460, 90, 45, "#4ade80"); text("Sync when online", 270, 996, 30, "#052e14", 800, "center");
+  },
+  () => {
+    background("#be185d", "#3b0a2a");
+    title("Stories", "Now playing");
+    box(70, 270, 400, 400, 48, "#ffffff22");
+    circle(270, 470, 130, "#fde047"); circle(322, 430, 112, "#c84a7e");
+    text("The Sleepy Moon", 270, 750, 40, "#fff", 800, "center");
+    box(60, 800, 420, 12, 6, "#ffffff33"); box(60, 800, 240, 12, 6, "#fff"); circle(300, 806, 18, "#fff");
+    text("⤮", 70, 930, 50); text("⏮", 150, 932, 46);
+    circle(270, 915, 66, "#fff"); box(245, 886, 16, 58, 6, "#be185d"); box(279, 886, 16, 58, 6, "#be185d");
+    text("⏭", 345, 932, 46); text("↻", 440, 932, 50);
+  },
+  () => {
+    background("#075985", "#04121f");
+    title("Feed", "#citybot near you");
+    box(384, 128, 116, 58, 29, "#ffffff22"); circle(471, 157, 23, "#0b1022");
+    text("☀", 415, 168, 30, "#ffd166", 400, "center"); text("☾", 471, 168, 30, "#fff", 400, "center");
+    [0, 1].forEach(i => {
+      const y = 260 + i * 320;
+      box(40, y, 460, 290, 26, "#ffffff16");
+      circle(90, y + 52, 26, i ? "#a78bfa" : "#5ee2ff");
+      box(132, y + 36, 180, 16, 8, "#ffffffaa"); box(132, y + 64, 100, 12, 6, "#ffffff44");
+      box(66, y + 100, 408, 130, 18, i ? "#a78bfa55" : "#5ee2ff44");
+      box(66, y + 248, 320, 14, 7, "#ffffff55");
+    });
+    box(40, 930, 460, 96, 48, "#ffffff"); text("✦ Generate caption", 270, 989, 32, "#075985", 800, "center");
+  },
+  () => {
+    background("#9a3412", "#1f0b04");
+    title("Shop", "Wishlist and cart");
+    ["#fdba74", "#93c5fd", "#86efac", "#f9a8d4"].forEach((c, i) => {
+      const x = 40 + (i % 2) * 238, y = 260 + Math.floor(i / 2) * 330;
+      box(x, y, 222, 306, 24, "#ffffff17");
+      box(x + 14, y + 14, 194, 180, 18, c);
+      text("♥", x + 188, y + 52, 34, "#be123c", 700, "center");
+      box(x + 14, y + 214, 150, 16, 8, "#ffffffaa");
+      box(x + 14, y + 248, 194, 42, 21, "#ffffff");
+      text("Add to cart", x + 111, y + 277, 22, "#7c2d12", 800, "center");
+    });
+  },
+  () => {
+    background("#312e81", "#0a0a24");
+    circle(W / 2, 480, 150, "#a78bfa33");
+    text("✉", W / 2, 530, 150, "#fff", 400, "center");
+    text("Let's talk", W / 2, 740, 56, "#fff", 800, "center");
+    text("Bengaluru, India", W / 2, 800, 30, "#a3adc9", 500, "center");
+  }
+];
+
+const texture = new THREE.CanvasTexture(art);
+texture.colorSpace = THREE.SRGBColorSpace;
+texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+function paint(i) { screens[i](); texture.needsUpdate = true; }
+paint(0);
+// While Arise is on the phone, switch its language so the localization is visible.
+setInterval(() => {
+  if (calm || shown !== 1) return;
+  language = (language + 1) % LANGUAGES.length;
+  paint(1);
+}, 1800);
+
+/* ---------- phone ---------- */
+function rounded(w, h, r) {
+  const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y);
+  s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  return s;
+}
+
+const phone = new THREE.Group();
+const bodyGeo = new THREE.ExtrudeGeometry(rounded(2.5, 5.1, .42), { depth: .22, bevelEnabled: true, bevelSize: .05, bevelThickness: .05, bevelSegments: 4, curveSegments: 16 });
+bodyGeo.translate(0, 0, -.11);
+phone.add(new THREE.Mesh(bodyGeo, new THREE.MeshStandardMaterial({ color: 0x2a3357, metalness: .8, roughness: .28 })));
+
+const SW = 2.34, SH = SW * H / W;
+const screenGeo = new THREE.ShapeGeometry(rounded(SW, SH, .34), 16);
+const pos = screenGeo.attributes.position, uv = screenGeo.attributes.uv;
+for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / SW + .5, pos.getY(i) / SH + .5);
+const screen = new THREE.Mesh(screenGeo, new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }));
+screen.position.z = .17;
+phone.add(screen);
+
+const island = new THREE.Mesh(new THREE.ShapeGeometry(rounded(.66, .18, .09)), new THREE.MeshBasicMaterial({ color: 0x02030a }));
+island.position.set(0, SH / 2 - .17, .172);
+phone.add(island);
+
+const lens = new THREE.MeshStandardMaterial({ color: 0x0b0f1f, metalness: .9, roughness: .15 });
+[[-.72, 2.05], [-.72, 1.55], [-.25, 1.8]].forEach(([x, y]) => {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(.18, .18, .1, 32), lens);
+  m.rotation.x = Math.PI / 2;
+  m.position.set(x, y, -.19);
+  phone.add(m);
+});
+
+const rig = new THREE.Group();
+rig.add(phone);
+scene.add(rig);
+
+/* ---------- floating app icons and stars ---------- */
+function icon(label, from, to) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const x = c.getContext("2d");
+  const fill = x.createLinearGradient(0, 0, 256, 256);
+  fill.addColorStop(0, from); fill.addColorStop(1, to);
+  x.fillStyle = fill; x.beginPath(); x.roundRect(8, 8, 240, 240, 58); x.fill();
+  x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle";
+  x.font = `800 ${label.length > 5 ? 50 : 66}px system-ui, -apple-system, sans-serif`;
+  x.fillText(label, 128, 134);
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.Mesh(new THREE.PlaneGeometry(.72, .72), new THREE.MeshBasicMaterial({ map, transparent: true, side: THREE.DoubleSide }));
+}
+// [label, colours, x and y distance from the phone, depth]
+const floaters = [
+  ["Dart", "#22d3ee", "#0369a1", -1.85, 2.1, -.3], ["Riverpod", "#818cf8", "#3730a3", -1.95, .6, -.5],
+  ["FCM", "#fbbf24", "#c2410c", -1.8, -.9, -.2], ["Hive", "#facc15", "#a16207", -1.95, -2.3, -.5],
+  ["Flutter", "#38bdf8", "#1d4ed8", 2.0, 2.4, -.8], ["Stripe", "#a78bfa", "#5b21b6", 2.4, .9, -.3],
+  ["IAP", "#34d399", "#047857", 2.1, -.7, -1.0], ["OAuth", "#f472b6", "#9d174d", 2.5, -2.1, -.6],
+  ["REST", "#fb7185", "#9f1239", 3.5, -.6, -2.4], ["iOS", "#94a3b8", "#334155", 3.4, .3, -2.4],
+  ["Android", "#4ade80", "#166534", 1.7, -3.0, -1.8], ["</>", "#60a5fa", "#312e81", -1.5, 3.1, -1.0]
+].map(([label, from, to, x, y, z], i) => {
+  const m = icon(label, from, to);
+  m.userData = { x, y, z, speed: .5 + (i % 5) * .13 };
+  scene.add(m);
+  return m;
+});
+
+const starPos = new Float32Array(900 * 3);
+for (let i = 0; i < starPos.length; i += 3) {
+  starPos[i] = (Math.random() - .5) * 40;
+  starPos[i + 1] = (Math.random() - .5) * 26;
+  starPos[i + 2] = -4 - Math.random() * 16;
+}
+const starGeo = new THREE.BufferGeometry();
+starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x9fb4ff, size: .05 }));
+scene.add(stars);
+
+/* ---------- layout, input, animation ---------- */
+let narrow = false, homeX = 2.4;
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  narrow = w <= 860;
+  const halfWidth = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
+  homeX = narrow ? 0 : halfWidth * .46;
+}
+addEventListener("resize", resize);
+resize();
+
+let mouseX = 0, mouseY = 0, drag = 0, dragging = false, lastX = 0;
+addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse") return;
+  mouseX = e.clientX / innerWidth - .5;
+  mouseY = e.clientY / innerHeight - .5;
+  if (dragging) { drag += (e.clientX - lastX) * .012; lastX = e.clientX; }
+});
+addEventListener("pointerdown", e => {
+  if (e.pointerType !== "mouse" || e.target.closest("a, .card, nav, h1, h2, p")) return;
+  dragging = true; lastX = e.clientX;
+  document.body.style.userSelect = "none";
+});
+addEventListener("pointerup", () => { dragging = false; document.body.style.userSelect = ""; });
+
+const sections = [...document.querySelectorAll("section[data-screen]")];
+let shown = 0, wanted = 0, spin = 0, spinNow = 0, pending;
+function activeSection() {
+  const mid = innerHeight / 2;
+  return sections.find(s => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
+}
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+  const ease = 1 - Math.pow(.002, dt);
+  const current = activeSection();
+  if (current && +current.dataset.screen !== wanted) {
+    wanted = +current.dataset.screen;
+    clearTimeout(pending);
+    if (calm) { paint(wanted); shown = wanted; }
+    else {
+      spin += Math.PI * 2;
+      pending = setTimeout(() => { if (shown !== wanted) { paint(wanted); shown = wanted; } }, 220);
+    }
+  }
+  spinNow += (spin - spinNow) * ease;
+  if (!dragging) drag += (0 - drag) * ease * .5;
+
+  // On small screens the phone sits high up, and fades behind the long text cards.
+  const onHome = current && current.id === "home";
+  const longText = current && (current.id === "about" || current.id === "experience");
+  canvas.style.opacity = narrow && longText ? .2 : 1;
+  rig.position.x += (homeX - rig.position.x) * ease;
+  rig.position.y = (narrow ? 1.5 : 0) + (calm ? 0 : Math.sin(t * 1.1) * .09);
+  rig.scale.setScalar(narrow ? .52 : 1);
+
+  phone.rotation.y = spinNow + drag + (narrow ? 0 : -.38) + mouseX * .6 + (calm ? 0 : Math.sin(t * .6) * .09);
+  phone.rotation.x = mouseY * .3;
+  phone.rotation.z = narrow ? 0 : .05;
+
+  // Icons travel with the phone; small screens show six of them around it.
+  floaters.forEach((f, i) => {
+    const u = f.userData, k = narrow ? .55 : 1;
+    f.visible = !narrow || (onHome && i < 8 && i !== 3 && i !== 7);
+    const bob = calm ? 0 : Math.sin(t * u.speed + i) * .16;
+    f.position.set(rig.position.x + u.x * k, (narrow ? 1.5 + u.y * .45 : u.y) + bob, u.z);
+    f.scale.setScalar(narrow ? .6 : 1);
+    f.rotation.set(0, calm ? 0 : Math.sin(t * u.speed + i) * .5, calm ? 0 : Math.sin(t * .7 + i) * .12);
+  });
+
+  if (!calm) {
+    stars.rotation.z = t * .006;
+  }
+  stars.position.y = scrollY * .0006;
+  camera.position.x += (mouseX * .5 - camera.position.x) * ease;
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

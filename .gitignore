@@ -1,0 +1,5 @@
+# Only the files listed below are tracked
+*
+!.gitignore
+!index.html
+!resume.pdf
